@@ -1,5 +1,5 @@
 /* ============================================
-   MATURAKY.CZ — Design System
+   NAPLANUJ PLES — Design System
    Modern minimalistic white/dark mode
    ============================================ */
 
@@ -631,6 +631,90 @@ input, select, textarea {
 
 .company-rating .star {
   color: var(--warning);
+}
+
+/* ---------- Venue Cards ---------- */
+.venue-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.venue-card .company-name {
+  line-height: 1.35;
+}
+
+.venue-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.venue-row {
+  display: flex;
+  gap: 10px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.venue-row .icon {
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+}
+
+.venue-row strong {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.venue-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.venue-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  overflow-wrap: anywhere;
+  transition: border-color var(--transition-fast);
+}
+
+.venue-contact:hover {
+  border-color: var(--border-hover);
+}
+
+.venue-contact svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.venue-no-contact {
+  font-size: 0.8125rem;
+  color: var(--text-tertiary);
+}
+
+.venue-disclaimer {
+  margin-top: 16px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
 }
 
 /* ---------- Stats Cards ---------- */

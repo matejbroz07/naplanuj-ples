@@ -1,10 +1,10 @@
 /* ============================================
-   MATURAKY.CZ — Shared Application Logic
+   NAPLANUJ PLES — Shared Application Logic
    ============================================ */
 
 // ---------- Theme Management ----------
 (function initTheme() {
-  const saved = localStorage.getItem('maturaky-theme');
+  const saved = localStorage.getItem('naplanujples-theme');
   if (saved) {
     document.documentElement.setAttribute('data-theme', saved);
   }
@@ -18,7 +18,7 @@ function toggleTheme() {
 
   const newTheme = isDark ? 'light' : 'dark';
   html.setAttribute('data-theme', newTheme);
-  localStorage.setItem('maturaky-theme', newTheme);
+  localStorage.setItem('naplanujples-theme', newTheme);
   updateThemeIcon();
 }
 
