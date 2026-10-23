@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maturaky.cz — Najděte vše pro váš maturitní ples</title>
+  <meta name="description" content="Maturaky.cz propojuje studenty s kapelami, fotografy, DJ a dalšími dodavateli pro nezapomenutelný maturitní ples.">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){var t=localStorage.getItem('maturaky-theme');if(t)document.documentElement.setAttribute('data-theme',t)})();
+  </script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Hlavní navigace">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo" id="nav-logo">
+        <img src="images/logo.png" alt="Maturaky.cz">
+      </a>
+      <div class="navbar-actions">
+        <a href="login.html" class="navbar-link" id="nav-login">Přihlásit se</a>
+        <a href="login.html#register" class="btn btn-primary btn-sm" id="nav-register">Začít zdarma</a>
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Přepnout motiv">
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <main class="hero" id="hero-section">
+
+    <h1 class="hero-title" id="hero-title">
+      Váš maturitní ples,<br>bez starostí.
+    </h1>
+
+    <p class="hero-subtitle" id="hero-subtitle">
+      Propojujeme studenty s kapelami, fotografy, DJ a dalšími dodavateli.
+      Všechno na jednom místě.
+    </p>
+
+    <div class="hero-actions" id="hero-actions">
+      <a href="login.html" class="btn btn-primary btn-lg" id="cta-start">Začít plánovat</a>
+      <a href="#roles" class="btn btn-outline btn-lg" id="cta-learn">Zjistit více</a>
+    </div>
+
+    <!-- Role Selection Cards -->
+    <div class="role-cards" id="roles" style="margin-top:48px;">
+      <a href="login.html?role=student" class="card card-hover role-card" id="role-student">
+        <img src="images/venue.png" alt="Plesový sál" class="role-card-image">
+        <h2 class="role-title">Jsem student</h2>
+        <p class="role-description">
+          Hledáte kapelu, fotografa nebo DJ na váš maturitní ples? Procházejte nabídky, porovnávejte a kontaktujte dodavatele.
+        </p>
+        <span class="role-link">
+          Procházet nabídky
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+      <a href="login.html?role=band" class="card card-hover role-card" id="role-band">
+        <img src="images/band.png" alt="Kapela na plese" class="role-card-image">
+        <h2 class="role-title">Jsem dodavatel</h2>
+        <p class="role-description">
+          Nabízíte hudbu, foto, catering nebo jiné služby? Prezentujte se studentům a získávejte nové zakázky.
+        </p>
+        <span class="role-link">
+          Vytvořit profil
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="text-align:center; padding:40px 24px; border-top:1px solid var(--border-default);">
+    <a href="index.html" class="footer-logo" style="display:inline-block; margin-bottom:12px;">
+      <img src="images/logo.png" alt="Maturaky.cz" style="height:24px; width:auto; opacity:0.5;">
+    </a>
+    <p style="font-size:0.8125rem; color:var(--text-tertiary);">
+      &copy; 2026 maturaky.cz &middot; Vytvořeno pro české studenty
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
