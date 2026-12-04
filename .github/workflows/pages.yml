@@ -23,12 +23,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Na web jdou jen soubory potřebné pro stránky (ne .docx podklady ani .DS_Store)
+      # Na web jdou jen soubory potřebné pro stránky (ne PHP backend, .docx podklady ani .DS_Store)
       - name: Připravit soubory webu
         run: |
           mkdir -p _site
           cp *.html *.css *.js _site/
-          cp -r images _site/
+          cp -r images fonts _site/
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5
