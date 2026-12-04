@@ -51,6 +51,14 @@ Web pro plánování maturitního plesu. Maturanti na něm najdou a porovnají d
 
 > Bez běžícího Apache + MySQL fungují jen statické části (úvodní stránka, sály). Otevření ze souboru (`file://`) nefunguje.
 
+## Demo na GitHub Pages
+
+GitHub Pages neumí PHP ani databázi, proto tam web běží v **demo režimu**: [demo-api.js](demo-api.js) napodobuje všechna `api/*.php` přímo v prohlížeči a data (účty, profil, checklist, uložení dodavatelé, zprávy) drží v `localStorage`. Vidí je jen ten jeden prohlížeč. Ukázkoví dodavatelé na zprávy odpoví automaticky.
+
+- Zapíná se sám na `*.github.io`. Jinde ho zapne `?demo` v adrese, vypne `?demo=0` (platí do zavření karty).
+- Nasazuje [.github/workflows/pages.yml](.github/workflows/pages.yml) při každém pushi do `main`. Na web jdou jen HTML/CSS/JS, `images/`, `fonts/` a `api/seed-suppliers.json`; PHP a podklady `.docx` ne.
+- Adresa: https://matejbroz07.github.io/naplanuj-ples/
+
 ## Bezpečnost
 
 - Hesla jen jako hash (`password_hash`), přihlášení přes session cookie (HttpOnly, SameSite=Lax), po přihlášení nové ID session.
@@ -68,6 +76,7 @@ maturaky-cz/
 ├── dodavatel.html, zpravy.html, profil.html
 ├── styles.css      design systém (tokeny, komponenty, layout všech stránek)
 ├── app.js          sdílená logika: API klient, stav přihlášení, motiv, navigace, filtry
+├── demo-api.js     demo backend v prohlížeči pro GitHub Pages (localStorage)
 ├── index.js        úvodní stránka: odpočet sezóny, checklist
 ├── saly.js         data sálů + vykreslení saly.html
 ├── student.js      katalog dodavatelů (z API)

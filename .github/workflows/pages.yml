@@ -26,6 +26,8 @@ jobs:
           mkdir -p _site
           cp *.html *.css *.js _site/
           cp -r images fonts _site/
+          # demo režim (bez PHP) si z api/ bere jen ukázkové dodavatele
+          mkdir -p _site/api && cp api/seed-suppliers.json _site/api/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

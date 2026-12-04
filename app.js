@@ -7,8 +7,30 @@ const THEME_KEY = 'naplanujples-theme';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- API ----------
+// Demo režim (GitHub Pages nemá PHP): API se napodobí v prohlížeči přes demo-api.js.
+// Zapne se na *.github.io nebo s ?demo v adrese (vypne ?demo=0).
+const DEMO = (() => {
+  const p = new URLSearchParams(location.search).get('demo');
+  if (p !== null) { try { sessionStorage.setItem('naplanujples-demo', p === '0' ? '0' : '1'); } catch (e) { /* nic */ } }
+  let v = null;
+  try { v = sessionStorage.getItem('naplanujples-demo'); } catch (e) { /* nic */ }
+  return v ? v === '1' : location.hostname.endsWith('github.io');
+})();
+let demoLoader = null;
+function loadDemoApi() {
+  if (!demoLoader) demoLoader = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'demo-api.js';
+    s.onload = resolve;
+    s.onerror = () => reject(new Error('Demo se nepodařilo načíst.'));
+    document.head.appendChild(s);
+  });
+  return demoLoader;
+}
+
 // Všechny požadavky jdou na api/*.php. Vlastní hlavička slouží jako ochrana proti CSRF.
 async function api(path, body) {
+  if (DEMO) { await loadDemoApi(); return window.demoApi(path, body); }
   const res = await fetch('api/' + path, {
     method: body === undefined ? 'GET' : 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'naplanujples' },
@@ -227,4 +249,14 @@ document.addEventListener('DOMContentLoaded', () => {
   initNav();
   initRoster();
   initFilterFromUrl();
+  initDemoBadge();
 });
+
+// Upozornění, že běží demo bez serveru (GitHub Pages)
+function initDemoBadge() {
+  if (!DEMO) return;
+  const el = document.createElement('p');
+  el.className = 'demo-badge';
+  el.textContent = 'Demo: účty a zprávy se ukládají jen v tomto prohlížeči.';
+  document.body.appendChild(el);
+}

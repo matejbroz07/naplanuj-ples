@@ -721,6 +721,18 @@ a.section-action:hover { color: var(--ink); text-decoration-color: var(--serpa);
 }
 .toast.show { transform: translate(-50%, 0); }
 
+/* ---------- Demo režim (GitHub Pages) ---------- */
+.demo-badge {
+  position: fixed; left: 12px; bottom: 12px; z-index: 240;
+  max-width: calc(100vw - 24px); margin: 0;
+  padding: 6px 12px;
+  background: var(--card); color: var(--ink-2);
+  border: 1px solid var(--rule); border-left: 3px solid var(--warning);
+  font-size: var(--fs-xs); font-weight: 700;
+  border-radius: var(--r-ctl);
+  pointer-events: none;
+}
+
 /* ---------- Hlavička podstránek ----------
    Stejná kompozice jako úvodní stránka: papír (nebo noc) pod textem,
    fotka vpravo, diagonální šerpa. Nic tmavého navíc. */
