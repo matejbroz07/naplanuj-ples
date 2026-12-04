@@ -1,0 +1,3 @@
+# lokální přístup k databázi (generuje api/install.php)
+api/config.local.php
+.DS_Store

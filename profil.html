@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil třídy — Naplanuj ples</title>
+  <meta name="description" content="Údaje o vašem maturitním plesu, uložení dodavatelé a stav příprav.">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3efe7'/%3E%3Cpath d='M-4 24 36 6v9L-4 33z' fill='%23c8233a'/%3E%3C/svg%3E">
+  <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('naplanujples-theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  </head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Hlavní navigace">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo" id="nav-logo">
+        <img src="images/logo.png" alt="Naplanuj ples" width="548" height="124">
+      </a>
+      <div class="navbar-actions">
+        <a href="student.html" class="navbar-link" id="nav-browse">Procházet</a>
+        <a href="saly.html" class="navbar-link hide-mobile" id="nav-venues">Sály</a>
+        <a href="profil.html#ulozeni" class="navbar-link hide-mobile" id="nav-favorites" data-role="student">Oblíbené</a>
+        <a href="zpravy.html" class="navbar-link" id="nav-messages" data-auth="in">Zprávy</a>
+        <div class="navbar-divider" aria-hidden="true" data-auth="in"></div>
+        <a href="profil.html" class="btn btn-ghost btn-icon" id="nav-user-avatar" aria-current="page" aria-label="Můj účet" data-auth="in" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+        <a href="login.html" class="navbar-cta" id="nav-login" data-auth="out">Přihlásit se <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Přepnout motiv">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero" id="profil-header">
+    <div class="page-hero-media" aria-hidden="true"><img fetchpriority="high" src="images/opt/hero-1024.webp" srcset="images/opt/hero-640.webp 640w, images/opt/hero-1024.webp 1024w" sizes="100vw" width="1024" height="1024" alt="" decoding="async"></div>
+    <div class="container">
+      <p class="dashboard-greeting">Profil třídy</p>
+      <h1 class="dashboard-title"><span id="pf-title">4.A · Gymnázium Jana Nerudy</span></h1>
+    </div>
+    <div class="serpa serpa--hero serpa--page" aria-hidden="true">
+      <div class="serpa-track"><span>Maturitní ples 2027</span><span data-countdown>Doplňte datum plesu</span><span>Maturitní ples 2027</span><span data-countdown>Doplňte datum plesu</span><span>Maturitní ples 2027</span><span data-countdown>Doplňte datum plesu</span><span>Maturitní ples 2027</span><span data-countdown>Doplňte datum plesu</span></div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom:64px;">
+    <div class="venue-flow">
+
+      <section class="city-stop" id="ples" aria-labelledby="h-ples">
+        <p class="stop-time"><time id="h-ples">Ples</time><span>Základní údaje</span></p>
+        <div>
+          <form class="form-grid" id="pf-form" autocomplete="off">
+              <div class="form-group">
+                <label class="form-label" for="pf-skola">Škola</label>
+                <input class="form-input" type="text" id="pf-skola" name="pf-skola" placeholder="např. Gymnázium Jana Nerudy" >
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pf-trida">Třída</label>
+                <input class="form-input" type="text" id="pf-trida" name="pf-trida" placeholder="např. 4.A" >
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pf-datum">Datum plesu</label>
+                <input class="form-input" type="date" id="pf-datum" name="pf-datum" placeholder="" >
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pf-sal">Sál</label>
+                <input class="form-input" type="text" id="pf-sal" name="pf-sal" placeholder="např. Dům kultury Teplice" >
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pf-hoste">Počet hostů</label>
+                <input class="form-input" type="number" id="pf-hoste" name="pf-hoste" placeholder="např. 250" min="0" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pf-rozpocet">Rozpočet (Kč)</label>
+                <input class="form-input" type="number" id="pf-rozpocet" name="pf-rozpocet" placeholder="např. 150000" min="0" step="1000" inputmode="numeric">
+              </div>
+          </form>
+          <p class="form-hint pf-hint">Ukládá se automaticky. Údaje se použijí i v poptávkách.</p>
+        </div>
+      </section>
+
+      <section class="city-stop" id="ulozeni" aria-labelledby="h-fav">
+        <p class="stop-time"><time id="h-fav">Uložení</time><span id="fav-count">dodavatelé</span></p>
+        <div>
+          <ul class="fav-list" id="fav-list"></ul>
+          <a href="student.html" class="link-arrow">Procházet dodavatele <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </section>
+
+      <section class="city-stop" id="stav" aria-labelledby="h-stav">
+        <p class="stop-time"><time id="h-stav">Checklist</time><span>stav příprav</span></p>
+        <div>
+          <p class="tally-num"><span id="pf-done">0</span><small>/8</small></p>
+          <div class="tally-bar" id="pf-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="pf-todo-title">Zbývá zařídit</p>
+          <ul class="pf-todo" id="pf-todo"></ul>
+          <a href="index.html#checklist" class="link-arrow">Upravit checklist <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </section>
+
+      <section class="city-stop" id="ucet" aria-labelledby="h-ucet">
+        <p class="stop-time"><time id="h-ucet">Účet</time><span>přihlášení</span></p>
+        <div>
+          <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="pf-jmeno">Jméno</label>
+                <input class="form-input" type="text" id="pf-jmeno" name="pf-jmeno" placeholder="Jana Nováková" autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pf-email">E-mail</label>
+                <input class="form-input" type="email" id="pf-email" name="pf-email" placeholder="vas@email.cz" autocomplete="email">
+              </div>
+          </div>
+          <div class="poster-actions">
+            <button type="button" class="btn btn-outline" id="pf-heslo" aria-controls="pf-pw-form">Změnit heslo</button>
+            <a href="index.html" class="link-arrow" data-logout>Odhlásit se <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <form class="form-grid pf-pw" id="pf-pw-form" hidden>
+            <p class="form-error" id="pf-pw-error" role="alert" hidden></p>
+            <div class="form-group">
+              <label class="form-label" for="pf-pw-current">Současné heslo</label>
+              <input class="form-input" type="password" id="pf-pw-current" autocomplete="current-password" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pf-pw-new">Nové heslo</label>
+              <input class="form-input" type="password" id="pf-pw-new" autocomplete="new-password" minlength="8" required>
+              <span class="form-hint">Minimálně 8 znaků</span>
+            </div>
+            <div><button type="submit" class="btn btn-primary">Uložit heslo</button></div>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <a href="index.html" class="footer-logo" aria-label="Naplanuj ples – domů"><img src="images/logo.png" alt="Naplanuj ples" width="548" height="124" loading="lazy"></a>
+      <nav class="footer-links" aria-label="Patička">
+        <a href="student.html">Dodavatelé</a>
+        <a href="saly.html">Sály</a>
+        <a href="login.html">Přihlášení</a>
+        <a href="login.html?role=band">Pro dodavatele</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 Naplanuj ples</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="profil.js"></script>
+</body>
+</html>

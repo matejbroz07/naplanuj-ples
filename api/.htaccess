@@ -1,0 +1,5 @@
+# Konfigurace, instalace a seed nejsou přístupné z webu
+<FilesMatch "^(config\.local\.php|install\.php|seed-suppliers\.json|bootstrap\.php)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

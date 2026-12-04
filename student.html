@@ -6,41 +6,65 @@
   <title>Hledat dodavatele — Naplanuj ples</title>
   <meta name="description" content="Najděte kapely, fotografy, DJ a další dodavatele pro váš maturitní ples na platformě Naplanuj ples.">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    (function(){var t=localStorage.getItem('naplanujples-theme');if(t)document.documentElement.setAttribute('data-theme',t)})();
-  </script>
-</head>
+  <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3efe7'/%3E%3Cpath d='M-4 24 36 6v9L-4 33z' fill='%23c8233a'/%3E%3C/svg%3E">
+  <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('naplanujples-theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  </head>
 <body>
 
   <!-- Navbar -->
-  <nav class="navbar" role="navigation" aria-label="Hlavní navigace">
+  <nav class="navbar" aria-label="Hlavní navigace">
     <div class="navbar-inner">
       <a href="index.html" class="navbar-logo" id="nav-logo">
-        <img src="images/logo.png" alt="Naplanuj ples">
+        <img src="images/logo.png" alt="Naplanuj ples" width="548" height="124">
       </a>
       <div class="navbar-actions">
-        <a href="student.html" class="navbar-link active" id="nav-browse">Procházet</a>
-        <a href="saly.html" class="navbar-link" id="nav-venues">Sály</a>
-        <a href="#" class="navbar-link hide-mobile" id="nav-favorites">Oblíbené</a>
-        <a href="#" class="navbar-link hide-mobile" id="nav-messages">Zprávy</a>
-        <div style="width:1px; height:24px; background:var(--border-default); margin:0 4px;"></div>
-        <button class="btn btn-ghost btn-icon" id="nav-user-avatar" aria-label="Profil">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </button>
-        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Přepnout motiv">
+        <a href="student.html" class="navbar-link active" id="nav-browse" aria-current="page">Procházet</a>
+        <a href="saly.html" class="navbar-link hide-mobile" id="nav-venues">Sály</a>
+        <a href="profil.html#ulozeni" class="navbar-link hide-mobile" id="nav-favorites" data-role="student">Oblíbené</a>
+        <a href="zpravy.html" class="navbar-link" id="nav-messages" data-auth="in">Zprávy</a>
+        <div class="navbar-divider" aria-hidden="true" data-auth="in"></div>
+        <a href="profil.html" class="btn btn-ghost btn-icon" id="nav-user-avatar" aria-label="Můj účet" data-auth="in" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+        <a href="login.html" class="navbar-cta" id="nav-login" data-auth="out">Přihlásit se <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Přepnout motiv">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
       </div>
     </div>
   </nav>
 
-  <main class="container" style="padding-bottom:64px;">
-    <!-- Dashboard Header -->
-    <div class="dashboard-header" id="student-header">
-      <p class="dashboard-greeting">Dobrý den, Jano</p>
+
+  <div class="scene">
+    <aside class="scene-photo" aria-hidden="true">
+      <div class="scene-photo-inner">
+        <img class="on" data-key="band" src="images/opt/band-1024.webp" width="1024" height="1024" alt="" decoding="async">
+        <img data-key="dj" data-src="images/opt/dj-1024.webp" width="1024" height="1024" alt="" decoding="async">
+        <img data-key="photographer" data-src="images/opt/photographer-1024.webp" width="1024" height="1024" alt="" decoding="async">
+        <img data-key="catering" data-src="images/opt/catering-1024.webp" width="1024" height="1024" alt="" decoding="async">
+        <img data-key="decoration" data-src="images/opt/decoration-1024.webp" width="1024" height="1024" alt="" decoding="async">
+        <img data-key="venue" data-src="images/opt/venue-1024.webp" width="1024" height="1024" alt="" decoding="async">
+        <img data-key="hero" data-src="images/opt/hero-1024.webp" width="1024" height="1024" alt="" decoding="async">
+      </div>
+    </aside>
+
+  <header class="page-hero" id="student-header">
+    <div class="container">
+      <p class="dashboard-greeting">Kapely, DJ, foto, catering, výzdoba a sály</p>
       <h1 class="dashboard-title">Najděte dodavatele pro váš ples</h1>
     </div>
+    <div class="serpa serpa--hero serpa--page" aria-hidden="true">
+      <div class="serpa-track"><span>Dodavatelé</span><span>Kapely</span><span>DJ</span><span>Foto &amp; video</span><span>Catering</span><span>Výzdoba</span><span>Prostory</span><span>Dodavatelé</span><span>Kapely</span><span>DJ</span><span>Foto &amp; video</span><span>Catering</span><span>Výzdoba</span><span>Prostory</span><span>Dodavatelé</span><span>Kapely</span><span>DJ</span><span>Foto &amp; video</span><span>Catering</span><span>Výzdoba</span><span>Prostory</span></div>
+    </div>
+  </header>
 
-    <!-- Search & Filters -->
+  <main class="container" style="padding-bottom:64px;">
+    <div class="roster">
+      <div class="roster-list">
+      <!-- Search & Filters -->
     <div class="section" id="search-section">
       <div class="search-wrapper" style="margin-bottom:16px;">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -52,186 +76,63 @@
       </div>
 
       <div class="filter-tags" id="filter-tags">
-        <button class="filter-tag" data-category="kapela" onclick="toggleFilter(this)" id="filter-kapela" style="display:flex; align-items:center; gap:6px;">
+        <button class="filter-tag" data-category="kapela" onclick="toggleFilter(this)" aria-pressed="false" type="button" id="filter-kapela">
           <span class="icon icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/><path d="M8 17V5l12-2v12"/></svg></span>
           Kapely
         </button>
-        <button class="filter-tag" data-category="dj" onclick="toggleFilter(this)" id="filter-dj" style="display:flex; align-items:center; gap:6px;">
+        <button class="filter-tag" data-category="dj" onclick="toggleFilter(this)" aria-pressed="false" type="button" id="filter-dj">
           <span class="icon icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></span>
           DJ
         </button>
-        <button class="filter-tag" data-category="fotograf" onclick="toggleFilter(this)" id="filter-foto" style="display:flex; align-items:center; gap:6px;">
+        <button class="filter-tag" data-category="fotograf" onclick="toggleFilter(this)" aria-pressed="false" type="button" id="filter-foto">
           <span class="icon icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
           Foto & Video
         </button>
-        <button class="filter-tag" data-category="catering" onclick="toggleFilter(this)" id="filter-catering" style="display:flex; align-items:center; gap:6px;">
+        <button class="filter-tag" data-category="catering" onclick="toggleFilter(this)" aria-pressed="false" type="button" id="filter-catering">
           <span class="icon icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
           Catering
         </button>
-        <button class="filter-tag" data-category="dekorace" onclick="toggleFilter(this)" id="filter-dekorace" style="display:flex; align-items:center; gap:6px;">
+        <button class="filter-tag" data-category="dekorace" onclick="toggleFilter(this)" aria-pressed="false" type="button" id="filter-dekorace">
           <span class="icon icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="5.5" r="2.5"/><circle cx="8.5" cy="10.5" r="2.5"/><circle cx="18.5" cy="10.5" r="2.5"/><path d="M13.5 8V22"/><path d="M10 12.5l-2.5 1.5"/><path d="M17 12.5l2.5 1.5"/></svg></span>
           Dekorace
         </button>
-        <button class="filter-tag" data-category="prostor" onclick="toggleFilter(this)" id="filter-prostor" style="display:flex; align-items:center; gap:6px;">
+        <button class="filter-tag" data-category="prostor" onclick="toggleFilter(this)" aria-pressed="false" type="button" id="filter-prostor">
           <span class="icon icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22v-8"/><path d="M7 22v-8"/><path d="M11 22v-8"/><path d="M15 22v-8"/><path d="M19 22v-8"/><path d="M2 14h20"/><path d="M2 10h20"/><path d="M12 2l10 8H2z"/></svg></span>
           Prostory
         </button>
       </div>
     </div>
 
-    <!-- Company Grid -->
-    <div class="section" id="companies-section">
-      <div class="section-header">
-        <h2 class="section-title">Doporučení dodavatelé</h2>
-        <span class="section-action" id="results-count">12 výsledků</span>
+        <div class="section-header">
+          <h2 class="section-title">Doporučení dodavatelé</h2>
+          <span class="section-action" id="results-count"></span>
+        </div>
+        <div class="suppliers" id="company-grid">
+          <p class="suppliers-loading">Načítám dodavatele…</p>
+        </div>
+      <div class="empty-state" id="company-empty" hidden>
+        <div class="empty-title">Nic jsme nenašli</div>
+        <p class="empty-text">Zkuste jiný výraz nebo zrušte některý filtr.</p>
       </div>
-
-      <div class="company-grid" id="company-grid">
-
-        <!-- Card 1 -->
-        <div class="card card-hover company-card animate-stagger" data-company="The Graduates" data-category="kapela">
-          <img src="images/band.png" alt="Kapela" class="company-card-image">
-          <div class="company-card-body">
-            <div class="company-card-header">
-              <div class="company-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/><path d="M8 17V5l12-2v12"/></svg></div>
-              <div class="company-info">
-                <div class="company-name">The Graduates</div>
-                <div class="company-type">Kapela &middot; Praha</div>
-              </div>
-              <span class="badge badge-success">Ověřeno</span>
-            </div>
-            <p class="company-description">
-              Párty kapela specializující se na maturitní plesy. Hrajeme pop, rock i české hity. Více než 150 odehraných plesů.
-            </p>
-            <div class="company-footer">
-              <span class="company-price">od 25 000 Kč <span>/ večer</span></span>
-              <span class="company-rating"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" class="icon-sm" style="color:var(--warning);margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.9 (87)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="card card-hover company-card animate-stagger" data-company="DJ Marek" data-category="dj">
-          <img src="images/dj.png" alt="DJ" class="company-card-image">
-          <div class="company-card-body">
-            <div class="company-card-header">
-              <div class="company-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></div>
-              <div class="company-info">
-                <div class="company-name">DJ Marek</div>
-                <div class="company-type">DJ &middot; Brno</div>
-              </div>
-              <span class="badge">Populární</span>
-            </div>
-            <p class="company-description">
-              Profesionální DJ s vlastním ozvučením a světelnou show. Specializace na maturitní plesy a firemní akce po celé Moravě.
-            </p>
-            <div class="company-footer">
-              <span class="company-price">od 12 000 Kč <span>/ večer</span></span>
-              <span class="company-rating"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" class="icon-sm" style="color:var(--warning);margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.8 (63)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="card card-hover company-card animate-stagger" data-company="FotoPlus Studio" data-category="fotograf">
-          <img src="images/photographer.png" alt="Fotograf" class="company-card-image">
-          <div class="company-card-body">
-            <div class="company-card-header">
-              <div class="company-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
-              <div class="company-info">
-                <div class="company-name">FotoPlus Studio</div>
-                <div class="company-type">Fotograf & Kameraman &middot; Ostrava</div>
-              </div>
-              <span class="badge badge-success">Ověřeno</span>
-            </div>
-            <p class="company-description">
-              Kompletní fotodokumentace i videozáznam vašeho plesu. Online galerie do 7 dní. Možnost fotobudky.
-            </p>
-            <div class="company-footer">
-              <span class="company-price">od 8 000 Kč <span>/ večer</span></span>
-              <span class="company-rating"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" class="icon-sm" style="color:var(--warning);margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.7 (41)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="card card-hover company-card animate-stagger" data-company="Gusto Catering" data-category="catering">
-          <img src="images/catering.png" alt="Catering" class="company-card-image">
-          <div class="company-card-body">
-            <div class="company-card-header">
-              <div class="company-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
-              <div class="company-info">
-                <div class="company-name">Gusto Catering</div>
-                <div class="company-type">Catering &middot; Praha</div>
-              </div>
-            </div>
-            <p class="company-description">
-              Rautové občerstvení, teplé i studené menu, candy bar a nápojový servis. Flexibilní nabídka na míru vašemu rozpočtu.
-            </p>
-            <div class="company-footer">
-              <span class="company-price">od 350 Kč <span>/ osoba</span></span>
-              <span class="company-rating"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" class="icon-sm" style="color:var(--warning);margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.6 (29)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 5 -->
-        <div class="card card-hover company-card animate-stagger" data-company="Svetlo Design" data-category="dekorace">
-          <img src="images/decoration.png" alt="Dekorace" class="company-card-image">
-          <div class="company-card-body">
-            <div class="company-card-header">
-              <div class="company-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="5.5" r="2.5"/><circle cx="8.5" cy="10.5" r="2.5"/><circle cx="18.5" cy="10.5" r="2.5"/><path d="M13.5 8V22"/><path d="M10 12.5l-2.5 1.5"/><path d="M17 12.5l2.5 1.5"/></svg></div>
-              <div class="company-info">
-                <div class="company-name">Světlo Design</div>
-                <div class="company-type">Dekorace & Výzdoba &middot; Plzeň</div>
-              </div>
-            </div>
-            <p class="company-description">
-              Elegantní výzdoba sálů, balonkové dekorace, květinové aranže a foto-kouty. Tématické plesy na klíč.
-            </p>
-            <div class="company-footer">
-              <span class="company-price">od 15 000 Kč <span>/ akce</span></span>
-              <span class="company-rating"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" class="icon-sm" style="color:var(--warning);margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.9 (18)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 6 -->
-        <div class="card card-hover company-card animate-stagger" data-company="Grand Hotel Pupp" data-category="prostor">
-          <img src="images/venue.png" alt="Sál" class="company-card-image">
-          <div class="company-card-body">
-            <div class="company-card-header">
-              <div class="company-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22v-8"/><path d="M7 22v-8"/><path d="M11 22v-8"/><path d="M15 22v-8"/><path d="M19 22v-8"/><path d="M2 14h20"/><path d="M2 10h20"/><path d="M12 2l10 8H2z"/></svg></div>
-              <div class="company-info">
-                <div class="company-name">Společenský dům Harmonie</div>
-                <div class="company-type">Pronájem prostor &middot; Liberec</div>
-              </div>
-              <span class="badge badge-info">Novinka</span>
-            </div>
-            <p class="company-description">
-              Reprezentativní sál pro 300+ hostů. Vlastní parkoviště, bar a šatna. Technické zázemí pro kapelu i DJ.
-            </p>
-            <div class="company-footer">
-              <span class="company-price">od 35 000 Kč <span>/ večer</span></span>
-              <span class="company-rating"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" class="icon-sm" style="color:var(--warning);margin-right:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.5 (12)</span>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
   </main>
+  </div>
 
-  <!-- Footer -->
-  <footer style="text-align:center; padding:40px 24px; border-top:1px solid var(--border-default);">
-    <a href="index.html" class="footer-logo" style="display:inline-block; margin-bottom:12px;">
-      <img src="images/logo.png" alt="Naplanuj ples" style="height:24px; width:auto; opacity:0.5;">
-    </a>
-    <p style="font-size:0.8125rem; color:var(--text-tertiary);">
-      &copy; 2026 Naplanuj ples &middot; Vytvořeno pro české studenty
-    </p>
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <a href="index.html" class="footer-logo" aria-label="Naplanuj ples – domů"><img src="images/logo.png" alt="Naplanuj ples" width="548" height="124" loading="lazy"></a>
+      <nav class="footer-links" aria-label="Patička">
+        <a href="student.html">Dodavatelé</a>
+        <a href="saly.html">Sály</a>
+        <a href="login.html">Přihlášení</a>
+        <a href="login.html?role=band">Pro dodavatele</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 Naplanuj ples</p>
+    </div>
   </footer>
 
   <script src="app.js"></script>
+  <script src="student.js"></script>
 </body>
 </html>

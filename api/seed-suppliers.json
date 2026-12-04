@@ -1,0 +1,228 @@
+[
+  {
+    "slug": "the-graduates",
+    "name": "The Graduates",
+    "type": "Kapela",
+    "city": "Praha",
+    "category": "kapela",
+    "photo": "band",
+    "verified": true,
+    "price": "od 25 000 Kč",
+    "unit": "/ večer",
+    "rating": "4.9",
+    "reviews": 87,
+    "about": "Párty kapela specializující se na maturitní plesy. Hrajeme pop, rock i české hity a umíme doprovodit polonézu, sólo i půlnoční překvapení. Více než 150 odehraných plesů.",
+    "packages": [
+      {
+        "name": "Celý ples",
+        "detail": "Polonéza, sólo, tanec až do konce, vlastní ozvučení a světla.",
+        "price": "od 25 000 Kč"
+      },
+      {
+        "name": "Do půlnoci",
+        "detail": "Slavnostní část a první taneční sety, pak předání DJ.",
+        "price": "na dotaz"
+      },
+      {
+        "name": "Doprovod půlnočního překvapení",
+        "detail": "Živý doprovod vaší choreografie, nácvik s vámi předem.",
+        "price": "na dotaz"
+      }
+    ],
+    "testimonials": [
+      {
+        "who": "4.A, Gymnázium Arabská",
+        "text": "Parket byl plný od polonézy do konce. Domluva bez problémů."
+      },
+      {
+        "who": "SPŠ Elektrotechnická",
+        "text": "Zahráli i písničky, které jsme poslali týden předem."
+      }
+    ]
+  },
+  {
+    "slug": "dj-marek",
+    "name": "DJ Marek",
+    "type": "DJ",
+    "city": "Brno",
+    "category": "dj",
+    "photo": "dj",
+    "verified": false,
+    "price": "od 12 000 Kč",
+    "unit": "/ večer",
+    "rating": "4.8",
+    "reviews": 63,
+    "about": "Profesionální DJ s vlastním ozvučením a světelnou show. Specializace na maturitní plesy a firemní akce po celé Moravě.",
+    "packages": [
+      {
+        "name": "Celý večer",
+        "detail": "Ozvučení, světla, playlist podle vašich přání.",
+        "price": "od 12 000 Kč"
+      },
+      {
+        "name": "Po půlnoci",
+        "detail": "Navazuje na kapelu, hraje do konce plesu.",
+        "price": "na dotaz"
+      }
+    ],
+    "testimonials": [
+      {
+        "who": "OA a SOŠ Znojmo",
+        "text": "Skvělá atmosféra po půlnoci, nikdo nechtěl domů."
+      },
+      {
+        "who": "4.B, Gymnázium Jiřího Wolkera",
+        "text": "Reagoval na přání z parketu, světla byla super."
+      }
+    ]
+  },
+  {
+    "slug": "fotoplus-studio",
+    "name": "FotoPlus Studio",
+    "type": "Fotograf & kameraman",
+    "city": "Ostrava",
+    "category": "fotograf",
+    "photo": "photographer",
+    "verified": true,
+    "price": "od 8 000 Kč",
+    "unit": "/ večer",
+    "rating": "4.7",
+    "reviews": 41,
+    "about": "Kompletní fotodokumentace i videozáznam vašeho plesu. Online galerie do 7 dní. Možnost fotobudky.",
+    "packages": [
+      {
+        "name": "Fotodokumentace",
+        "detail": "Celý večer, online galerie do 7 dní.",
+        "price": "od 8 000 Kč"
+      },
+      {
+        "name": "Foto + video",
+        "detail": "Fotograf a kameraman, sestřih večera.",
+        "price": "na dotaz"
+      },
+      {
+        "name": "Fotobudka",
+        "detail": "Samoobslužný fotokoutek s tiskem.",
+        "price": "na dotaz"
+      }
+    ],
+    "testimonials": [
+      {
+        "who": "Gymnázium Jana Nerudy",
+        "text": "Fotky ze stužkování jsou nádherné, galerie přišla za 5 dní."
+      },
+      {
+        "who": "4.C, SPŠ Elektrotechnická",
+        "text": "Fotobudka byla hit celého večera."
+      }
+    ]
+  },
+  {
+    "slug": "gusto-catering",
+    "name": "Gusto Catering",
+    "type": "Catering",
+    "city": "Praha",
+    "category": "catering",
+    "photo": "catering",
+    "verified": false,
+    "price": "od 350 Kč",
+    "unit": "/ osoba",
+    "rating": "4.6",
+    "reviews": 29,
+    "about": "Rautové občerstvení, teplé i studené menu, candy bar a nápojový servis. Flexibilní nabídka na míru vašemu rozpočtu.",
+    "packages": [
+      {
+        "name": "Raut",
+        "detail": "Studené i teplé menu pro hosty.",
+        "price": "od 350 Kč / osoba"
+      },
+      {
+        "name": "Candy bar",
+        "detail": "Sladký stůl s výzdobou.",
+        "price": "na dotaz"
+      }
+    ],
+    "testimonials": [
+      {
+        "who": "4.A, Gymnázium Arabská",
+        "text": "Jídla bylo dost a dospělí hosté byli spokojení."
+      },
+      {
+        "who": "OA a SOŠ Znojmo",
+        "text": "Ochotně upravili menu podle rozpočtu."
+      }
+    ]
+  },
+  {
+    "slug": "svetlo-design",
+    "name": "Světlo Design",
+    "type": "Dekorace & výzdoba",
+    "city": "Plzeň",
+    "category": "dekorace",
+    "photo": "decoration",
+    "verified": false,
+    "price": "od 15 000 Kč",
+    "unit": "/ akce",
+    "rating": "4.9",
+    "reviews": 18,
+    "about": "Elegantní výzdoba sálů, balonkové dekorace, květinové aranže a fotokouty. Tématické plesy na klíč.",
+    "packages": [
+      {
+        "name": "Výzdoba sálu",
+        "detail": "Návrh, instalace a úklid dekorací.",
+        "price": "od 15 000 Kč"
+      },
+      {
+        "name": "Fotokoutek",
+        "detail": "Pozadí, rekvizity, světla.",
+        "price": "na dotaz"
+      }
+    ],
+    "testimonials": [
+      {
+        "who": "Gymnázium Jana Nerudy",
+        "text": "Sál vypadal přesně podle našeho tématu."
+      },
+      {
+        "who": "4.B, Gymnázium Jiřího Wolkera",
+        "text": "Fotokoutek byl plný celý večer."
+      }
+    ]
+  },
+  {
+    "slug": "harmonie",
+    "name": "Společenský dům Harmonie",
+    "type": "Pronájem prostor",
+    "city": "Liberec",
+    "category": "prostor",
+    "photo": "venue",
+    "verified": false,
+    "price": "od 35 000 Kč",
+    "unit": "/ večer",
+    "rating": "4.5",
+    "reviews": 12,
+    "about": "Reprezentativní sál pro 300+ hostů. Vlastní parkoviště, bar a šatna. Technické zázemí pro kapelu i DJ.",
+    "packages": [
+      {
+        "name": "Pronájem sálu",
+        "detail": "Sál, šatna, bar, technické zázemí.",
+        "price": "od 35 000 Kč"
+      },
+      {
+        "name": "Sál + catering",
+        "detail": "Ve spolupráci s partnerským cateringem.",
+        "price": "na dotaz"
+      }
+    ],
+    "testimonials": [
+      {
+        "who": "SPŠ Elektrotechnická",
+        "text": "Prostorný sál, dobré zázemí pro kapelu."
+      },
+      {
+        "who": "4.C, Gymnázium Arabská",
+        "text": "Personál pomohl se vším při přípravě."
+      }
+    ]
+  }
+]

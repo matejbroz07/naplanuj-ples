@@ -3,85 +3,207 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Naplanuj ples — Najděte vše pro váš maturitní ples</title>
-  <meta name="description" content="Naplanuj ples propojuje studenty s kapelami, fotografy, DJ a dalšími dodavateli pro nezapomenutelný maturitní ples.">
+  <title>Naplanuj ples — maturák bez chaosu</title>
+  <meta name="description" content="Sály, kapely, DJ, fotografové a catering pro maturitní ples. Porovnáte, poptáte a odškrtáte na jednom místě.">
+  <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3efe7'/%3E%3Cpath d='M-4 24 36 6v9L-4 33z' fill='%23c8233a'/%3E%3C/svg%3E">
+  <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('naplanujples-theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="images/opt/hero-1024.webp" imagesrcset="images/opt/hero-640.webp 640w, images/opt/hero-1024.webp 1024w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    (function(){var t=localStorage.getItem('naplanujples-theme');if(t)document.documentElement.setAttribute('data-theme',t)})();
-  </script>
 </head>
 <body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
 
-  <!-- Navbar -->
-  <nav class="navbar" role="navigation" aria-label="Hlavní navigace">
+  <nav class="navbar" aria-label="Hlavní navigace">
     <div class="navbar-inner">
-      <a href="index.html" class="navbar-logo" id="nav-logo">
-        <img src="images/logo.png" alt="Naplanuj ples">
+      <a href="index.html" class="navbar-logo" aria-label="Naplanuj ples – domů">
+        <img src="images/logo.png" alt="Naplanuj ples" width="548" height="124">
       </a>
+      <div class="navbar-links">
+        <a href="student.html" class="navbar-link">Dodavatelé</a>
+        <a href="saly.html" class="navbar-link">Sály</a>
+        <a href="#checklist" class="navbar-link">Checklist</a>
+      </div>
       <div class="navbar-actions">
-        <a href="login.html" class="navbar-link" id="nav-login">Přihlásit se</a>
-        <a href="login.html#register" class="btn btn-primary btn-sm" id="nav-register">Začít zdarma</a>
-        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Přepnout motiv">
+        <a href="login.html" class="navbar-link hide-mobile" data-auth="out">Přihlásit se</a>
+        <a href="zpravy.html" class="navbar-link hide-mobile" data-auth="in">Zprávy</a>
+        <a href="profil.html" class="navbar-cta" data-auth="in" data-home>Můj účet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="login.html#register" class="navbar-cta" data-auth="out">Začít zdarma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Přepnout motiv">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <main class="hero" id="hero-section">
-
-    <h1 class="hero-title" id="hero-title">
-      Váš maturitní ples,<br>bez starostí.
-    </h1>
-
-    <p class="hero-subtitle" id="hero-subtitle">
-      Propojujeme studenty s kapelami, fotografy, DJ a dalšími dodavateli.
-      Všechno na jednom místě.
-    </p>
-
-    <div class="hero-actions" id="hero-actions">
-      <a href="login.html" class="btn btn-primary btn-lg" id="cta-start">Začít plánovat</a>
-      <a href="#roles" class="btn btn-outline btn-lg" id="cta-learn">Zjistit více</a>
+  <main id="obsah" class="night">
+    <!-- Jedna fotka vzadu pro celou stránku; mění se podle zastávky programu -->
+    <div class="backdrop" aria-hidden="true">
+      <img class="on" data-key="hero" src="images/opt/hero-1024.webp" srcset="images/opt/hero-640.webp 640w, images/opt/hero-1024.webp 1024w" sizes="100vw" width="1024" height="1024" alt="" fetchpriority="high" decoding="async">
+      <img data-key="venue" data-src="images/opt/venue-1024.webp" data-srcset="images/opt/venue-640.webp 640w, images/opt/venue-1024.webp 1024w" sizes="100vw" width="1024" height="1024" alt="" decoding="async">
+      <img data-key="band" data-src="images/opt/band-1024.webp" data-srcset="images/opt/band-640.webp 640w, images/opt/band-1024.webp 1024w" sizes="100vw" width="1024" height="1024" alt="" decoding="async">
+      <img data-key="dj" data-src="images/opt/dj-1024.webp" data-srcset="images/opt/dj-640.webp 640w, images/opt/dj-1024.webp 1024w" sizes="100vw" width="1024" height="1024" alt="" decoding="async">
+      <img data-key="photographer" data-src="images/opt/photographer-1024.webp" data-srcset="images/opt/photographer-640.webp 640w, images/opt/photographer-1024.webp 1024w" sizes="100vw" width="1024" height="1024" alt="" decoding="async">
+      <img data-key="decoration" data-src="images/opt/decoration-1024.webp" data-srcset="images/opt/decoration-640.webp 640w, images/opt/decoration-1024.webp 1024w" sizes="100vw" width="1024" height="1024" alt="" decoding="async">
+      <img data-key="catering" data-src="images/opt/catering-1024.webp" data-srcset="images/opt/catering-640.webp 640w, images/opt/catering-1024.webp 1024w" sizes="100vw" width="1024" height="1024" alt="" decoding="async">
     </div>
 
-    <!-- Role Selection Cards -->
-    <div class="role-cards" id="roles" style="margin-top:48px;">
-      <a href="login.html?role=student" class="card card-hover role-card" id="role-student">
-        <img src="images/venue.png" alt="Plesový sál" class="role-card-image">
-        <h2 class="role-title">Jsem student</h2>
-        <p class="role-description">
-          Hledáte kapelu, fotografa nebo DJ na váš maturitní ples? Procházejte nabídky, porovnávejte a kontaktujte dodavatele.
-        </p>
-        <span class="role-link">
-          Procházet nabídky
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
+    <div class="flow">
+      <section class="stop--hero" aria-labelledby="poster-title" data-bg="hero">
+        <div class="container">
+          <h1 class="poster-title" id="poster-title">Maturák<br>bez chaosu.</h1>
+          <p class="hero-sub">Sály, kapely, DJ, fotografové a&nbsp;catering pro maturitní ples. Porovnáte, poptáte a&nbsp;odškrtáte na jednom místě.</p>
+          <div class="poster-actions">
+            <a href="login.html?role=student" class="btn btn-primary btn-lg">Začít plánovat <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="saly.html" class="link-arrow">Projít sály <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="serpa serpa--hero" aria-hidden="true">
+          <div class="serpa-track"><span>Maturitní ples 2027</span><span data-season>Plesová sezóna 2027</span><span>Maturitní ples 2027</span><span data-season>Plesová sezóna 2027</span><span>Maturitní ples 2027</span><span data-season>Plesová sezóna 2027</span><span>Maturitní ples 2027</span><span data-season>Plesová sezóna 2027</span></div>
+        </div>
+      </section>
 
-      <a href="login.html?role=band" class="card card-hover role-card" id="role-band">
-        <img src="images/band.png" alt="Kapela na plese" class="role-card-image">
-        <h2 class="role-title">Jsem dodavatel</h2>
-        <p class="role-description">
-          Nabízíte hudbu, foto, catering nebo jiné služby? Prezentujte se studentům a získávejte nové zakázky.
-        </p>
-        <span class="role-link">
-          Vytvořit profil
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
+      <section class="stop" id="sal" aria-labelledby="t-sal" data-bg="venue">
+        <div class="container stop-grid">
+          <p class="stop-time"><time>19:00</time><span>Příchod hostů</span></p>
+          <div>
+            <h2 class="act-title" id="t-sal">Nejdřív sál.</h2>
+            <p class="act-lead">Termín a&nbsp;sál určují všechno ostatní. Máme 42 sálů z&nbsp;12 měst Ústeckého kraje s&nbsp;kapacitami, adresami a&nbsp;kontakty.</p>
+            <div class="act-content">
+              <ol class="city-index">
+                <li><a href="saly.html?mesto=Ústí nad Labem"><span class="name">Ústí nad Labem</span><span class="fill"></span><span class="n">7 sálů</span></a></li>
+                <li><a href="saly.html?mesto=Teplice"><span class="name">Teplice</span><span class="fill"></span><span class="n">5 sálů</span></a></li>
+                <li><a href="saly.html?mesto=Roudnice nad Labem"><span class="name">Roudnice nad Labem</span><span class="fill"></span><span class="n">4 sály</span></a></li>
+                <li><a href="saly.html?mesto=Litvínov"><span class="name">Litvínov</span><span class="fill"></span><span class="n">4 sály</span></a></li>
+                <li><a href="saly.html?mesto=Kadaň"><span class="name">Kadaň</span><span class="fill"></span><span class="n">4 sály</span></a></li>
+                <li><a href="saly.html?mesto=Žatec"><span class="name">Žatec</span><span class="fill"></span><span class="n">4 sály</span></a></li>
+                <li><a href="saly.html?mesto=Litoměřice"><span class="name">Litoměřice</span><span class="fill"></span><span class="n">3 sály</span></a></li>
+                <li><a href="saly.html?mesto=Jirkov"><span class="name">Jirkov</span><span class="fill"></span><span class="n">3 sály</span></a></li>
+                <li><a href="saly.html?mesto=Děčín"><span class="name">Děčín</span><span class="fill"></span><span class="n">3 sály</span></a></li>
+                <li><a href="saly.html?mesto=Most"><span class="name">Most</span><span class="fill"></span><span class="n">2 sály</span></a></li>
+                <li><a href="saly.html?mesto=Louny"><span class="name">Louny</span><span class="fill"></span><span class="n">2 sály</span></a></li>
+                <li><a href="saly.html?mesto=Chomutov"><span class="name">Chomutov</span><span class="fill"></span><span class="n">1 sál</span></a></li>
+              </ol>
+              <a href="saly.html" class="link-arrow">Všechny sály na jedné stránce <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="stop" id="hudba" aria-labelledby="t-hudba">
+        <div class="container stop-grid">
+          <p class="stop-time"><time>20:00</time><span>Polonéza</span></p>
+          <div>
+            <div data-bg="band">
+              <h2 class="act-title" id="t-hudba">Hudba na celou noc.</h2>
+              <p class="act-lead">Kapela na polonézu a&nbsp;sólo, DJ po půlnoci. Nebo obojí.</p>
+              <div class="act-content"><a href="student.html?kat=kapela" class="big-link" data-bg="band"><b>Kapely<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>Živá hudba od polonézy</span></a></div>
+            </div>
+            <a href="student.html?kat=dj" class="big-link later" data-bg="dj"><b>DJ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>Parket do rána</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="stop" id="foto" aria-labelledby="t-foto">
+        <div class="container stop-grid">
+          <p class="stop-time"><time>21:30</time><span>Stužkování</span></p>
+          <div>
+            <div data-bg="photographer">
+              <h2 class="act-title" id="t-foto">Fotky a výzdoba.</h2>
+              <p class="act-lead">Stužkování se fotí jednou za život. A&nbsp;sál má vypadat jako ples, ne jako tělocvična.</p>
+              <div class="act-content"><a href="student.html?kat=fotograf" class="big-link" data-bg="photographer"><b>Foto &amp; video<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>Fotograf i kameraman</span></a></div>
+            </div>
+            <a href="student.html?kat=dekorace" class="big-link later" data-bg="decoration"><b>Výzdoba<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>Květiny, světla, fotokoutek</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="stop" id="raut" aria-labelledby="t-raut" data-bg="catering">
+        <div class="container stop-grid">
+          <p class="stop-time"><time>22:30</time><span>Raut</span></p>
+          <div>
+            <h2 class="act-title" id="t-raut">Jídlo a bar.</h2>
+            <p class="act-lead">Raut, candy bar a&nbsp;nápoje pro hosty i&nbsp;maturanty.</p>
+            <div class="act-content"><a href="student.html?kat=catering" class="big-link" data-bg="catering"><b>Catering<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>Teplé i studené menu, nápoje</span></a></div>
+          </div>
+        </div>
+      </section>
+      <section class="stop" id="checklist" aria-labelledby="t-checklist" data-bg="hero">
+        <div class="container stop-grid">
+          <p class="stop-time"><time>00:00</time><span>Půlnoční překvapení</span></p>
+          <div>
+            <h2 class="act-title" id="t-checklist">Co máte hotovo?</h2>
+            <p class="act-lead">Odškrtejte, co už je zařízené. Ukládá se jen ve vašem prohlížeči.</p>
+            <div class="act-content planner">
+            <div class="tally" aria-live="polite">
+              <p class="tally-num"><span id="tally-done">0</span><small>/8</small></p>
+              <div class="tally-bar" id="tally-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="tally-msg" id="tally-msg">Začněte sálem, ten určuje termín.</p>
+              <button type="button" class="reset" id="checklist-reset" hidden>Vymazat a začít znovu</button>
+            </div>
+
+            <div class="checklist-wrap">
+              <ul class="checklist" id="checklist-items">
+                <li><label class="check-item"><input type="checkbox" value="sal"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check-text"><b>Sál a termín</b><small>Rezervace, záloha, harmonogram</small></span><a class="check-link" href="saly.html">Sály</a></label></li>
+                <li><label class="check-item"><input type="checkbox" value="hudba"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check-text"><b>Kapela nebo DJ</b><small>Polonéza, sólo, playlist do rána</small></span><a class="check-link" href="student.html?kat=kapela">Hudba</a></label></li>
+                <li><label class="check-item"><input type="checkbox" value="foto"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check-text"><b>Fotograf a video</b><small>Stužkování, fotokoutek, sestřih</small></span><a class="check-link" href="student.html?kat=fotograf">Foto</a></label></li>
+                <li><label class="check-item"><input type="checkbox" value="vyzdoba"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check-text"><b>Výzdoba sálu</b><small>Téma, barvy, květiny, světla</small></span><a class="check-link" href="student.html?kat=dekorace">Výzdoba</a></label></li>
+                <li><label class="check-item"><input type="checkbox" value="catering"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check-text"><b>Catering a bar</b><small>Raut, nápoje, candy bar</small></span><a class="check-link" href="student.html?kat=catering">Catering</a></label></li>
+                <li><label class="check-item"><input type="checkbox" value="vstupenky"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check-text"><b>Vstupenky a pozvánky</b><small>Tisk, prodej, místenky</small></span></label></li>
+                <li><label class="check-item"><input type="checkbox" value="serpy"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check-text"><b>Šerpy a tombola</b><small>Jména na šerpách, ceny do tomboly</small></span></label></li>
+                <li><label class="check-item"><input type="checkbox" value="pulnocni"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check-text"><b>Půlnoční překvapení</b><small>Choreografie, kostýmy, hudba</small></span></label></li>
+              </ul>
+              <div class="serpa serpa--stamp" id="checklist-stamp" hidden aria-hidden="true">
+                <div class="serpa-track"><span>Připraveno na ples</span></div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+      <section class="stop" id="zacit" aria-labelledby="t-zacit" data-bg="venue">
+        <div class="container stop-grid">
+          <p class="stop-time"><time>03:00</time><span>Konec plesu</span></p>
+          <div>
+            <h2 class="finale-title" id="t-zacit">Tak&nbsp;začněte.</h2>
+            <div class="finale-grid">
+            <div>
+              <p>Účet pro třídu je zdarma. Uložte si dodavatele, pošlete poptávky a&nbsp;mějte všechno na jednom místě.</p>
+              <div class="poster-actions">
+                <a href="login.html#register" class="btn btn-primary btn-lg">
+                  Založit účet třídy
+                  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a href="student.html" class="link-arrow">Projít dodavatele <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </div>
+            <div class="supplier-note">
+              <b>Hrajete, fotíte, vaříte?</b>
+              <p>Maturanti hledají dodavatele právě tady. Vytvořte si profil a&nbsp;dostávejte poptávky na plesy.</p>
+              <a href="login.html?role=band" class="link-arrow">Profil dodavatele <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer style="text-align:center; padding:40px 24px; border-top:1px solid var(--border-default);">
-    <a href="index.html" class="footer-logo" style="display:inline-block; margin-bottom:12px;">
-      <img src="images/logo.png" alt="Naplanuj ples" style="height:24px; width:auto; opacity:0.5;">
-    </a>
-    <p style="font-size:0.8125rem; color:var(--text-tertiary);">
-      &copy; 2026 Naplanuj ples &middot; Vytvořeno pro české studenty
-    </p>
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <a href="index.html" class="footer-logo" aria-label="Naplanuj ples – domů"><img src="images/logo.png" alt="Naplanuj ples" width="548" height="124" loading="lazy"></a>
+      <nav class="footer-links" aria-label="Patička">
+        <a href="student.html">Dodavatelé</a>
+        <a href="saly.html">Sály</a>
+        <a href="login.html">Přihlášení</a>
+        <a href="login.html?role=band">Pro dodavatele</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 Naplanuj ples</p>
+    </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
+  <script src="index.js" defer></script>
 </body>
 </html>

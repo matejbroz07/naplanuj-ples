@@ -319,11 +319,13 @@ function phoneHref(phone) {
   return 'tel:' + (digits.startsWith('+') ? digits : '+420' + digits);
 }
 
-function venueRow(icon, label, value) {
-  if (!value) return '';
+function fmt(value) {
   // nezlomitelná mezera v tisících a před jednotkami (1 200 Kč/h)
-  const text = value.replace(/(\d) (?=\d{3}\b)/g, '$1&nbsp;').replace(/(\d) (?=(Kč|osob|míst|m²))/g, '$1&nbsp;');
-  return `<div class="venue-row"><span class="icon icon-sm">${VENUE_ICONS[icon]}</span><span><strong>${label}:</strong> ${text}</span></div>`;
+  return value.replace(/(\d) (?=\d{3}\b)/g, '$1&nbsp;').replace(/(\d) (?=(Kč|osob|míst|m²))/g, '$1&nbsp;');
+}
+
+function venueFact(label, value) {
+  return value ? `<div><dt>${label}</dt><dd>${fmt(value)}</dd></div>` : '';
 }
 
 function venueCard(v) {
@@ -334,39 +336,34 @@ function venueCard(v) {
   ].filter(Boolean).join('');
 
   return `
-    <div class="card card-hover venue-card">
-      <div class="company-card-header">
-        <div class="company-avatar">${VENUE_ICONS.hall}</div>
-        <div class="company-info">
-          <div class="company-name">${v.name}</div>
-          <div class="company-type">${v.city}</div>
-        </div>
-        ${v.maturity ? '<span class="badge badge-success">Maturitní plesy</span>' : ''}
+    <article class="venue">
+      <div>
+        <h3 class="venue-name">${v.name}</h3>
+        ${v.maturity ? '<span class="venue-tag">Konají se tu maturitní plesy</span>' : ''}
+        <p class="venue-contacts">${contacts || '<span class="venue-no-contact">Kontakt neuveden</span>'}</p>
       </div>
-      <div class="venue-details">
-        ${venueRow('pin', 'Adresa', v.address)}
-        ${venueRow('users', 'Kapacita', v.capacity)}
-        ${venueRow('price', 'Ceník', v.price)}
-        ${venueRow('calendar', 'Využití', v.use)}
-        ${venueRow('tool', 'Vybavení', v.equipment)}
-        ${venueRow('info', 'Poznámka', v.note)}
-      </div>
-      <div class="venue-contacts">
-        ${contacts || '<span class="venue-no-contact">Kontakt neuveden</span>'}
-      </div>
-    </div>`;
+      <dl class="venue-facts">
+        ${venueFact('Adresa', v.address)}
+        ${venueFact('Kapacita', v.capacity)}
+        ${venueFact('Ceník', v.price)}
+        ${venueFact('Využití', v.use)}
+        ${venueFact('Vybavení', v.equipment)}
+        ${venueFact('Poznámka', v.note)}
+      </dl>
+    </article>`;
 }
 
 // ---------- Render ----------
 function renderCityFilters() {
   const wrap = document.getElementById('city-filters');
   wrap.innerHTML = CITIES.map(city =>
-    `<button class="filter-tag" data-city="${city}" onclick="toggleCityFilter(this)">${city}</button>`
+    `<button type="button" class="filter-tag" data-city="${city}" aria-pressed="false" onclick="toggleCityFilter(this)">${city}</button>`
   ).join('');
 }
 
 function toggleCityFilter(el) {
   el.classList.toggle('active');
+  el.setAttribute('aria-pressed', el.classList.contains('active'));
   renderVenues();
 }
 
@@ -397,21 +394,20 @@ function renderVenues() {
     const venues = visible.filter(v => v.city === city);
     if (venues.length === 0) return '';
     return `
-      <div class="section">
-        <div class="section-header">
-          <h2 class="section-title">${city}</h2>
-          <span class="section-action">${pluralSaly(venues.length)}</span>
-        </div>
-        <div class="company-grid">${venues.map(venueCard).join('')}</div>
-      </div>`;
+      <section class="city-stop" aria-label="${city}">
+        <p class="stop-time"><time>${city}</time><span>${pluralSaly(venues.length)}</span></p>
+        <div class="venue-rows">${venues.map(venueCard).join('')}</div>
+      </section>`;
   }).join('');
-
-  list.querySelectorAll('.venue-card').forEach((card, i) => {
-    card.style.animation = `slideIn 0.3s ease-out ${Math.min(i, 12) * 0.04}s both`;
-  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   renderCityFilters();
+  // Předvýběr města z URL: saly.html?mesto=Teplice (odkazy z úvodní stránky)
+  const mesto = new URLSearchParams(location.search).get('mesto');
+  if (mesto) {
+    const btn = Array.from(document.querySelectorAll('#city-filters .filter-tag')).find(b => b.dataset.city === mesto);
+    if (btn) { btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true'); }
+  }
   renderVenues();
 });

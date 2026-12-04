@@ -6,39 +6,50 @@
   <title>Sály pro maturitní ples — Naplanuj ples</title>
   <meta name="description" content="Přehled společenských sálů pro maturitní plesy v Ústeckém kraji – kapacity, adresy, ceny a kontakty.">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    (function(){var t=localStorage.getItem('naplanujples-theme');if(t)document.documentElement.setAttribute('data-theme',t)})();
-  </script>
-</head>
+  <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3efe7'/%3E%3Cpath d='M-4 24 36 6v9L-4 33z' fill='%23c8233a'/%3E%3C/svg%3E">
+  <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('naplanujples-theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  </head>
 <body>
 
   <!-- Navbar -->
-  <nav class="navbar" role="navigation" aria-label="Hlavní navigace">
+  <nav class="navbar" aria-label="Hlavní navigace">
     <div class="navbar-inner">
       <a href="index.html" class="navbar-logo" id="nav-logo">
-        <img src="images/logo.png" alt="Naplanuj ples">
+        <img src="images/logo.png" alt="Naplanuj ples" width="548" height="124">
       </a>
       <div class="navbar-actions">
         <a href="student.html" class="navbar-link" id="nav-browse">Procházet</a>
-        <a href="saly.html" class="navbar-link active" id="nav-venues">Sály</a>
-        <a href="#" class="navbar-link hide-mobile" id="nav-favorites">Oblíbené</a>
-        <a href="#" class="navbar-link hide-mobile" id="nav-messages">Zprávy</a>
-        <div style="width:1px; height:24px; background:var(--border-default); margin:0 4px;"></div>
-        <button class="btn btn-ghost btn-icon" id="nav-user-avatar" aria-label="Profil">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </button>
-        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Přepnout motiv">
+        <a href="saly.html" class="navbar-link hide-mobile active" id="nav-venues" aria-current="page">Sály</a>
+        <a href="profil.html#ulozeni" class="navbar-link hide-mobile" id="nav-favorites" data-role="student">Oblíbené</a>
+        <a href="zpravy.html" class="navbar-link" id="nav-messages" data-auth="in">Zprávy</a>
+        <div class="navbar-divider" aria-hidden="true" data-auth="in"></div>
+        <a href="profil.html" class="btn btn-ghost btn-icon" id="nav-user-avatar" aria-label="Můj účet" data-auth="in" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+        <a href="login.html" class="navbar-cta" id="nav-login" data-auth="out">Přihlásit se <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Přepnout motiv">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
       </div>
     </div>
   </nav>
 
-  <main class="container" style="padding-bottom:64px;">
-    <!-- Header -->
-    <div class="dashboard-header" id="venues-header">
+
+  <header class="page-hero" id="venues-header">
+    <div class="page-hero-media" aria-hidden="true"><img fetchpriority="high" src="images/opt/venue-1024.webp" srcset="images/opt/venue-640.webp 640w, images/opt/venue-1024.webp 1024w" sizes="100vw" width="1024" height="1024" alt="" decoding="async"></div>
+    <div class="container">
       <p class="dashboard-greeting">Ústecký kraj</p>
       <h1 class="dashboard-title">Sály pro maturitní ples</h1>
     </div>
+    <div class="serpa serpa--hero serpa--page" aria-hidden="true">
+      <div class="serpa-track"><span>Sály pro maturitní ples</span><span>Ústecký kraj</span><span>42 sálů ve 12 městech</span><span>Sály pro maturitní ples</span><span>Ústecký kraj</span><span>42 sálů ve 12 městech</span><span>Sály pro maturitní ples</span><span>Ústecký kraj</span><span>42 sálů ve 12 městech</span><span>Sály pro maturitní ples</span><span>Ústecký kraj</span><span>42 sálů ve 12 městech</span></div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom:64px;">
 
     <!-- Search & Filters -->
     <div class="section" id="search-section">
@@ -59,17 +70,20 @@
     </div>
 
     <!-- Venue List -->
-    <div id="venue-list"></div>
+    <div id="venue-list" class="venue-flow"></div>
   </main>
 
-  <!-- Footer -->
-  <footer style="text-align:center; padding:40px 24px; border-top:1px solid var(--border-default);">
-    <a href="index.html" class="footer-logo" style="display:inline-block; margin-bottom:12px;">
-      <img src="images/logo.png" alt="Naplanuj ples" style="height:24px; width:auto; opacity:0.5;">
-    </a>
-    <p style="font-size:0.8125rem; color:var(--text-tertiary);">
-      &copy; 2026 Naplanuj ples &middot; Vytvořeno pro české studenty
-    </p>
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <a href="index.html" class="footer-logo" aria-label="Naplanuj ples – domů"><img src="images/logo.png" alt="Naplanuj ples" width="548" height="124" loading="lazy"></a>
+      <nav class="footer-links" aria-label="Patička">
+        <a href="student.html">Dodavatelé</a>
+        <a href="saly.html">Sály</a>
+        <a href="login.html">Přihlášení</a>
+        <a href="login.html?role=band">Pro dodavatele</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 Naplanuj ples</p>
+    </div>
   </footer>
 
   <script src="app.js"></script>

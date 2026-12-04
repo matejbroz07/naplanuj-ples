@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zprávy — Naplanuj ples</title>
+  <meta name="description" content="Konverzace a poptávky s dodavateli maturitního plesu.">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3efe7'/%3E%3Cpath d='M-4 24 36 6v9L-4 33z' fill='%23c8233a'/%3E%3C/svg%3E">
+  <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('naplanujples-theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  </head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Hlavní navigace">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo" id="nav-logo">
+        <img src="images/logo.png" alt="Naplanuj ples" width="548" height="124">
+      </a>
+      <div class="navbar-actions">
+        <a href="student.html" class="navbar-link" id="nav-browse">Procházet</a>
+        <a href="saly.html" class="navbar-link hide-mobile" id="nav-venues">Sály</a>
+        <a href="profil.html#ulozeni" class="navbar-link hide-mobile" id="nav-favorites" data-role="student">Oblíbené</a>
+        <a href="zpravy.html" class="navbar-link active" id="nav-messages" data-auth="in" aria-current="page">Zprávy</a>
+        <div class="navbar-divider" aria-hidden="true" data-auth="in"></div>
+        <a href="profil.html" class="btn btn-ghost btn-icon" id="nav-user-avatar" aria-label="Můj účet" data-auth="in" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+        <a href="login.html" class="navbar-cta" id="nav-login" data-auth="out">Přihlásit se <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Přepnout motiv">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="chat-app" id="inbox">
+    <aside class="chat-list" aria-label="Konverzace">
+      <div class="chat-list-head">
+        <h1 class="chat-title">Zprávy</h1>
+      </div>
+      <label class="chat-search">
+        <span class="sr-only">Hledat v konverzacích</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="conv-search" placeholder="Hledat" autocomplete="off">
+      </label>
+      <ul class="conv-list" id="conv-list" role="list"></ul>
+    </aside>
+
+    <section class="chat-thread" id="thread" aria-label="Konverzace">
+      <header class="chat-head" id="chat-head" hidden>
+        <button type="button" class="chat-back" id="thread-back" aria-label="Zpět na konverzace">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <span class="avatar avatar--md" id="thread-avatar" aria-hidden="true"></span>
+        <div class="chat-head-text">
+          <h2 class="chat-name" id="thread-name"></h2>
+          <p class="chat-meta" id="thread-meta"></p>
+        </div>
+        <a href="#" class="chat-profile" id="thread-profile" hidden>Profil</a>
+      </header>
+
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="chat-empty" id="chat-empty">
+          <p class="chat-empty-title">Vaše zprávy</p>
+          <p>Vyberte konverzaci vlevo, nebo pošlete poptávku z profilu dodavatele.</p>
+          <a href="student.html" class="link-arrow" data-role="student">Najít dodavatele</a>
+        </div>
+        <ol class="msgs" id="thread-msgs" aria-live="polite"></ol>
+      </div>
+
+      <form class="chat-composer" id="composer" hidden>
+        <label class="sr-only" for="composer-text">Zpráva</label>
+        <textarea id="composer-text" rows="1" placeholder="Napište zprávu…" maxlength="4000"></textarea>
+        <button type="submit" class="chat-send" id="composer-send" aria-label="Odeslat" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="zpravy.js"></script>
+</body>
+</html>
